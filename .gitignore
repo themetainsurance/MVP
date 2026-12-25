@@ -9,3 +9,9 @@
 *.key
 *.p12
 *.pfx
+
+node_modules/
+.next/
+*.tsbuildinfo
+next-env.d.ts
+.vercel/

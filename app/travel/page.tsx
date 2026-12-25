@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useState, type SyntheticEvent } from "react";
+import Comparison from "./Comparison";
 import BrandLogo from "../components/BrandLogo";
 import PremiumInsuranceIcon from "../components/PremiumInsuranceIcon";
 import SiteFooter from "../components/SiteFooter";
@@ -56,7 +57,7 @@ function readQuickStartDate(
 
 export default function TravelInsurancePage() {
   const { getAnalyticsSessionId, trackFormStarted } = useAnalytics();
-  const [tripType, setTripType] = useState<"single" | "annual">("single");
+  const [manual, setManual] = useState(false);
   const [travelers, setTravelers] = useState(1);
   const [ages, setAges] = useState<string[]>([""]);
 
@@ -194,7 +195,7 @@ export default function TravelInsurancePage() {
           consent: true,
 
           details: {
-            trip_type: tripType,
+            trip_type: "single",
             country_of_residence: formData.countryOfResidence,
             destination: formData.destination,
             departure_date: formData.departureDate,
@@ -356,6 +357,12 @@ export default function TravelInsurancePage() {
             padding: "38px",
           }}
         >
+          {!manual && <Comparison initial={formData} />}
+          <button type="button" onClick={() => setManual(!manual)}
+            style={{ margin: "24px 0", padding: 12, border: 0, borderRadius: 10, background: "#eff6ff", color: "#1d4ed8", fontWeight: 700, cursor: "pointer" }}>
+            {manual ? "Back to Squaremouth comparison" : "Prefer a callback? Request single-trip options separately"}
+          </button>
+          {manual && <>
           <h2 style={{ fontSize: "28px", marginTop: 0 }}>
             Tell us about your trip
           </h2>
@@ -368,31 +375,6 @@ export default function TravelInsurancePage() {
           >
             Enter your travel details to request insurance options.
           </p>
-
-          <SectionTitle>Trip type</SectionTitle>
-
-          <div
-            style={{
-              display: "grid",
-              gridTemplateColumns: "1fr 1fr",
-              gap: "10px",
-              marginBottom: "28px",
-            }}
-          >
-            <ChoiceButton
-              active={tripType === "single"}
-              onClick={() => setTripType("single")}
-            >
-              <PremiumInsuranceIcon kind="travel" className="tmi-inline-icon" /> Single trip
-            </ChoiceButton>
-
-            <ChoiceButton
-              active={tripType === "annual"}
-              onClick={() => setTripType("annual")}
-            >
-              🌍 Annual multi-trip
-            </ChoiceButton>
-          </div>
 
           <div
             style={{
@@ -697,6 +679,7 @@ export default function TravelInsurancePage() {
               ? "Submitting request..."
               : "Request travel insurance options →"}
           </button>
+          </>}
         </div>
       </section>
       <SiteFooter />
@@ -802,36 +785,6 @@ function SectionTitle({
     >
       {children}
     </div>
-  );
-}
-
-function ChoiceButton({
-  children,
-  active,
-  onClick,
-}: {
-  children: React.ReactNode;
-  active: boolean;
-  onClick: () => void;
-}) {
-  return (
-    <button
-      className="tmi-interactive"
-      type="button"
-      onClick={onClick}
-      style={{
-        padding: "15px",
-        borderRadius: "10px",
-        border: active
-          ? "2px solid #2563eb"
-          : "1px solid #cbd5e1",
-        background: active ? "#eff6ff" : "#ffffff",
-        fontWeight: 800,
-        cursor: "pointer",
-      }}
-    >
-      {children}
-    </button>
   );
 }
 

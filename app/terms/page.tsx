@@ -361,8 +361,14 @@ export default function TermsAndConditionsPage() {
             </p>
 
             <p style={paragraphStyle}>
-              No commission amount or specific partner arrangement is promised
-              or described in these terms. A commercial relationship does not
+              We may earn a commission on purchases through Squaremouth.
+              Single-trip quotes are time-sensitive. Sorting and filtering are
+              user choices and do not constitute personalised recommendations.
+              Check final prices, eligibility, exclusions and policy documents
+              before purchase. Annual comparisons take place on Squaremouth.
+              Squaremouth and its licensed partners handle insurance advice,
+              payment, underwriting and policy issuance.
+              A commercial relationship does not
               change the platform&apos;s role and does not make The Meta Insurance
               the insurer, broker, underwriter or provider of regulated advice.
             </p>
