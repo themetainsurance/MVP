@@ -158,7 +158,18 @@ export default function PrivacyPolicyPage() {
                 allows the phone number to be skipped.
               </DataCard>
 
-              <DataCard title="Travel insurance requests">
+              <DataCard title="Squaremouth single-trip comparison">
+                When you request quotes, we send residence and state or province,
+                citizenship, destination, travel and deposit dates, total trip
+                cost, payment status and traveller ages to Squaremouth with
+                our affiliate code. We do not ask for contact details or save
+                these quotes in our leads database. Squaremouth processes
+                requests under its own privacy policy. Loading provider logos
+                or opening documents may disclose your IP address to their hosts.
+                An optional fallback link may include dates and cost in the URL
+                and browser history. Annual links include our affiliate code.
+              </DataCard>
+              <DataCard title="Separate travel insurance requests">
                 Trip type, country of residence, destination, departure and
                 return dates, purpose of travel, coverage area, number of
                 travellers, traveller ages and requested coverage options.
@@ -425,6 +436,11 @@ export default function PrivacyPolicyPage() {
 
           <PrivacySection id="cookies" number="12" title="Cookies and analytics">
             <p style={paragraphStyle}>
+              For travel comparison, we log event names and broad traffic
+              sources for quote starts, successful requests, plan selections
+              and outbound clicks. A click does not establish a sale. We use
+              a temporary network address counter for rate limiting. Hosting
+              providers may retain operational logs under their own policies.
               The current MVP uses limited first-party operational analytics.
               The application analytics database may record a random ephemeral
               session identifier, page paths, form-start events, selected UTM

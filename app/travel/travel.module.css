@@ -1,0 +1,154 @@
+.wrap {
+  line-height: 1.5;
+  overflow-wrap: anywhere;
+  min-width: 0;
+}
+.wrap h2 {
+  margin: 0;
+  font-size: clamp(1.4rem, 3vw, 1.85rem);
+  line-height: 1.2;
+}
+.wrap h3,
+.wrap legend {
+  margin: 24px 0 12px;
+  font-size: 1.15rem;
+  font-weight: bold;
+}
+.wrap fieldset {
+  min-width: 0;
+  padding: 0;
+  border: none;
+  margin: 0;
+}
+.wrap a {
+  color: #1d4ed8;
+  font-weight: bold;
+}
+.note {
+  background: #eff6ff;
+  border-radius: 12px;
+  padding: 14px 18px;
+  margin: 20px 0;
+  color: #334155;
+  font-size: 0.94rem;
+}
+.grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(245px, 100%), 1fr));
+  gap: 18px;
+}
+.wrap label {
+  font-size: 0.94rem;
+  font-weight: 600;
+  min-width: 0;
+}
+.grid input,
+.grid select {
+  display: block;
+  min-width: 0;
+  width: 100%;
+  box-sizing: border-box;
+  border-radius: 10px;
+  border: 1px solid #94a3b8;
+  background: white;
+  color: #0f172a;
+  padding: 10px;
+  font: 400 16px Arial;
+  min-height: 46px;
+  margin-top: 6px;
+}
+.wrap button,
+.wrap .buy {
+  border: 0;
+  background: #1d4ed8;
+  color: white;
+  padding: 13px 19px;
+  border-radius: 10px;
+  cursor: pointer;
+  font-size: 1rem;
+  text-decoration: none;
+  font-weight: bold;
+}
+.wrap button:disabled {
+  opacity: 0.65;
+  cursor: wait;
+}
+.row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 16px;
+}
+.wrap article,
+.scroll {
+  border: 1px solid #cbd5e1;
+  border-radius: 16px;
+  padding: 18px;
+  margin-top: 18px;
+}
+.wrap img {
+  max-width: 130px;
+  max-height: 52px;
+}
+.wrap strong {
+  font-size: 1.4rem;
+}
+.wrap summary {
+  color: #1d4ed8;
+  cursor: pointer;
+  font-weight: bold;
+}
+.wrap details {
+  margin: 16px 0;
+}
+.wrap dt {
+  font-weight: bold;
+}
+.wrap dd {
+  margin: 4px 0 16px;
+}
+.scroll {
+  overflow: auto;
+  max-height: 60vh;
+}
+.scroll table {
+  border-collapse: collapse;
+  text-align: left;
+  width: 100%;
+}
+.scroll th,
+.scroll td {
+  min-width: 132px;
+  vertical-align: top;
+  border-bottom: 1px solid #cbd5e1;
+  padding: 10px;
+}
+.scroll thead {
+  position: sticky;
+  top: 0;
+  background: #eff6ff;
+}
+.scroll button {
+  padding: 7px;
+  font-size: 0.85rem;
+}
+.wrap :focus-visible {
+  outline: 3px solid #2563eb;
+  outline-offset: 3px;
+}
+.wrap div[tabindex="-1"] {
+  margin-top: 20px;
+  scroll-margin-top: 20px;
+}
+@media (max-width: 540px) {
+  .wrap button,
+  .wrap .buy {
+    width: 100%;
+    text-align: center;
+    box-sizing: border-box;
+  }
+  .wrap article {
+    padding: 12px;
+  }
+}
